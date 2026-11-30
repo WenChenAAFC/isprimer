@@ -1,52 +1,56 @@
 # IsPRIMER
 
-**In silico evaluation of primer coverage and specificity for metabarcoding and molecular ecology**
+**In silico evaluation of primer taxonomic coverage and specificity**
 
 ## Overview
 
-IsPRIMER is a lightweight, Perl-based bioinformatics tool developed at Agriculture and Agri-Food Canada (AAFC) for evaluating oligonucleotide primers against user-defined nucleotide reference databases. Originally developed for fungal ITS2 metabarcoding, IsPRIMER is intended for broader applications in biodiversity assessment, microbiome research and molecular assay evaluation.
+IsPRIMER is a standalone Perl-based bioinformatics tool developed at Agriculture and Agri-Food Canada (AAFC) for evaluating individual oligonucleotide primers against user-supplied nucleotide reference databases.
 
-Unlike approaches requiring paired primers, IsPRIMER assesses individual primers independently, making it useful when reference sequences do not span both primer-binding regions.
+IsPRIMER evaluates primers independently rather than requiring paired forward and reverse primers. This allows reference sequences that do not encompass both primer-binding regions to be included in primer evaluation. The program uses a binary search tree algorithm combined with Perl's optimized regular-expression engine to evaluate primer matches on both strands of reference sequences. It supports IUPAC nucleotide ambiguity codes, identifies matches with zero, one or two mismatches, extracts matching primer-binding sequences and flags potential artefacts associated with reference sequence ends.
+
+Originally developed for fungal ITS2 metabarcoding, IsPRIMER is not restricted to a particular genetic marker or taxonomic group. Its application was demonstrated through the evaluation of 16 fungal ITS2 primers against approximately 800,000 reference sequences (Chen et al., 2022).
 
 ## Key features
 
-- Supports degenerate primers using IUPAC nucleotide ambiguity codes.
-- Searches both orientations of reference sequences.
-- Distinguishes perfect matches from matches containing one or two mismatches.
-- Retrieves matching sequence segments and flags potentially ambiguous terminal matches.
-- Uses a binary-search-tree approach and Perl regular expressions without requiring BLAST or explicit PCR simulation.
-- Accepts user-defined reference databases in UNITE-style FASTA format.
+- Independent evaluation of individual primers.
+- Support for degenerate primers encoded using IUPAC nucleotide ambiguity codes.
+- Evaluation of both strands of reference sequences.
+- Identification of matches with zero, one or two nucleotide mismatches.
+- Extraction of matching primer-binding sequences.
+- Flagging of potential sequence-end matching artefacts.
+- Assessment of primer taxonomic coverage and specificity.
+- Large-scale evaluation against user-supplied reference databases in UNITE-style FASTA format.
 
-## Requirements and usage
+## Repository contents
 
-IsPRIMER is implemented in Perl. Consult the scripts and their accompanying usage instructions for the required Perl environment, input formats and command-line options.
+| File | Description |
+| --- | --- |
+| `IsPRIMER.pl` | Main primer-evaluation script. |
+| `IsPRIMER_merge.pl` | Supporting script for merging evaluation results. |
+| `IsPRIMER_summary.pl` | Supporting script for summarizing evaluation results. |
+| `Primer.pm` | Supporting Perl module. |
 
-The general workflow is to prepare a reference sequence database and a list of primers, run IsPRIMER, and examine the resulting match and mismatch summaries across the reference sequences or taxonomic groups of interest.
+## Getting started
 
-## Tutorial and original research resources
+Clone the repository:
 
-The original study repository contains the associated research resources and usage documentation:
+```bash
+git clone https://github.com/WenChenAAFC/isprimer.git
+cd isprimer
+```
 
-[Metabarcoding rust fungi — original Bitbucket repository](https://bitbucket.org/wenchen_aafc/metabarcoding_rust_fungi/src/master/)
+IsPRIMER requires Perl. Keep `Primer.pm` and the three Perl scripts together in the repository directory.
 
-## Interpretation and limitations
+The inputs are the primers to be evaluated and an existing nucleotide reference database in the required FASTA format. IsPRIMER evaluates these inputs; it does not construct or curate the reference database.
 
-IsPRIMER assesses sequence compatibility rather than experimentally measured amplification efficiency. The published implementation does not apply position-specific mismatch weights. Reference database completeness and sequence quality influence the interpretation of results. Individual primer evaluations should not be interpreted as predictions of paired-primer amplification or as substitutes for experimental validation.
+For the original application example and associated documentation, see [Metabarcoding rust fungi](https://bitbucket.org/wenchen_aafc/metabarcoding_rust_fungi/src/master/) and the publication cited below.
+
+## Scope and interpretation
+
+IsPRIMER is intended for *in silico* primer evaluation. It does not design primers, prepare reference databases, classify metabarcoding reads or simulate paired-primer PCR amplification. Predicted primer matches and taxonomic coverage depend on the composition and quality of the reference database and should not be interpreted as direct measurements of experimental amplification efficiency.
 
 ## Citation
 
 If you use IsPRIMER in your research, please cite:
 
-Chen, W., Radford, D., and Hambleton, S. (2022). Towards improved detection and identification of rust fungal pathogens in environmental samples using a metabarcoding approach. *Phytopathology*, **112**, 535–548. https://doi.org/10.1094/PHYTO-01-21-0020-R
-
-## Contact
-
-Wen Chen  
-Ottawa Research and Development Centre  
-Agriculture and Agri-Food Canada  
-Ottawa, Ontario, Canada  
-Email: wen.chen@agr.gc.ca
-
-## Repository continuity
-
-This repository is intended to provide a dedicated, maintained location for IsPRIMER and its documentation, supporting continued access to the software and reproducibility of the published research.
+Chen, W., Radford, D., and Hambleton, S. (2022). Towards improved detection and identification of rust fungal pathogens in environmental samples using a metabarcoding approach. *Phytopathology* 112:535–548. [https://doi.org/10.1094/PHYTO-01-21-0020-R](https://doi.org/10.1094/PHYTO-01-21-0020-R).
